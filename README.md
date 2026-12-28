@@ -4,7 +4,7 @@
 
 Plain push-on caps get lost quickly in the field. This one screws on.
 
-![Tube with screw cap, two MOLLE holders and bottom cap on a backpack](images/mount.png)
+<img src="images/backpack.jpg" alt="Printed parts in orange: tube with screw cap, two MOLLE holders and bottom cap on a khaki backpack" width="500">
 
 | Module | Printed parts | Use it for |
 |---|---|---|
@@ -14,7 +14,7 @@ Plain push-on caps get lost quickly in the field. This one screws on.
 
 You can use the closure and the bottom cap without the MOLLE mount.
 
-> **Status:** checked in CAD only, not yet proven in print. Dry-fit everything before you glue, and have someone experienced look over the mount before you rely on it.
+> **Status:** the first set is printed and mounted, see the photo. It has not been proven in long-term use, and the strength figures are calculated only. Dry-fit everything before you glue, and have someone experienced look over the mount before you rely on it.
 
 ## Will it fit?
 
@@ -89,6 +89,8 @@ The order matters: neither the collar nor the bottom cap fits through the holder
 4. Remove any epoxy from the inside and the thread at once. Let it cure upright for the time stated on the pack.
 
 ### 2. Fix the holders to the backpack
+
+![CAD model of the tube, holders and bottom cap on a backpack](images/mount.png)
 
 1. Fill the backpack so that the fabric is taut. Pick two strips in the same column, for example the first and the fourth.
 2. Press two M4 nuts into each backing plate and hold them with a strip of tape. Keep the holes clear.
