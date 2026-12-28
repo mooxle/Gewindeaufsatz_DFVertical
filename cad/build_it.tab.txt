@@ -1,0 +1,17 @@
+{"title": "Build it", "about": "Drucken, kleben, zuschrauben", "show": "build", "format": "4.160",
+ "buy": [
+  {"name": "{material}-Filament", "parts": ["collar.part", "cap.part"], "note": "Etwa {parts.mass as mass} für: {parts}", "inputs": ["material = PETG or PLA or ABS"]},
+  {"name": "2K-Epoxidkleber, etwa 30 Minuten offene Zeit", "note": "Hält auf PVC und auf dem Druck. PVC-Rohrkleber ist nur für PVC auf PVC gedacht.", "count": 1},
+  {"name": "Schleifpapier, Körnung 120", "count": 1},
+  {"name": "Isopropanol und fusselfreies Tuch"}],
+ "tools": ["Messschieber", "Zahnstocher oder kleiner Spatel", "Einweghandschuhe"],
+ "inputs": ["19 mm <= main.pipe_d <= 21 mm", "15 mm <= main.rod_d <= 16.4 mm", "1.5 mm <= main.pipe_wall <= 1.7 mm", "0.3 mm <= collar.glue_gap <= 0.6 mm", "15 mm <= collar.pocket <= 25 mm", "collar.material = PETG or PLA or ABS", "cap.material = PETG or PLA or ABS"],
+ "before": [
+  {"title": "Rohr nachmessen", "note": "Außendurchmesser an mehreren Stellen messen.\nEr sollte {main.pipe_d as length (mm):1} sein, höchstens {collar.glue_gap / 2 as length (mm):1} mehr.\nWeicht er ab, erst das Maß im Modell ändern, dann drucken.", "do": {"tool": "calipers", "on": "all", "scrap": ["{main.pipe_d}", "80 mm", "#b9bdc0"]}}],
+ "steps": [
+  {"title": "Rohrende entgraten und anrauen", "note": "Das Ende muss gerade abgeschnitten sein. Grat innen und außen entfernen.\nAußen die letzten {collar.pocket as length (mm):0} matt schleifen, auch die Bohrung der Hülse.\nBeides mit Isopropanol abwischen und trocknen lassen.", "moves": [{"on": "pipe"}], "do": {"tool": "sandpaper", "on": "pipe.rohr.sides", "where": "z > 0"}},
+  {"title": "Alles trocken probieren", "note": "Die Hülse muss mit dem glatten Bund voran bis zum Anschlag aufs Rohr gleiten.\nDie Kappe von Hand ganz auf die Hülse drehen und wieder ab.\nKlemmt etwas, jetzt nacharbeiten. Nach dem Kleben geht das nicht mehr.", "do": {"tool": "dry_fit", "on": "pipe + collar + cap"}},
+  {"title": "Hülse aufs Rohr kleben", "note": "Handschuhe an, gut lüften. Stange und Kappe weglegen.\nKleber dünn außen aufs Rohr, die letzten 3 mm am Ende frei lassen.\nHülse unter leichtem Drehen bis zum Anschlag aufschieben.", "moves": [{"add": "collar", "on": "pipe", "from": "+z", "glue": true}]},
+  {"title": "Kleberreste entfernen und aushärten lassen", "note": "Innen und am Gewinde darf kein Kleber bleiben, sonst klemmen Stange und Kappe.\nSenkrecht stehen lassen, bis die Zeit auf der Packung um ist.", "do": {"tool": "timer", "on": "all"}},
+  {"title": "Stange einschieben", "note": "Sie muss frei durch die Hülse gleiten und sich wieder herausziehen lassen.", "moves": [{"add": "rod", "on": "pipe", "from": "+z"}]},
+  {"title": "Kappe von Hand aufschrauben", "note": "Gerade ansetzen und im Uhrzeigersinn drehen, bis sie am Bund anliegt.\nNur handfest, keine Zange.", "moves": [{"add": "cap", "on": "collar", "from": "+z", "by": "screw", "with": "hand"}]}]}

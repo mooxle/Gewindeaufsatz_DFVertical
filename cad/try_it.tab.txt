@@ -1,0 +1,204 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "about": "Kappe schrauben, Stange herausziehen",
+ "place": "workbench",
+ "design": {
+  "fixed": true,
+  "hollow": [
+   "collar",
+   "pipe",
+   "cap"
+  ]
+ },
+ "grips": {
+  "cap": {
+   "kind": "claw",
+   "at": [
+    0,
+    0,
+    "cap.total_h - 6 mm"
+   ],
+   "from": [
+    0.4,
+    -0.3,
+    1
+   ]
+  },
+  "rod": {
+   "kind": "pinch",
+   "at": [
+    0,
+    0,
+    "-5 mm"
+   ],
+   "from": [
+    0.8,
+    -0.3,
+    0.6
+   ],
+   "thumb": [
+    0,
+    -1,
+    0
+   ]
+  }
+ },
+ "props": {
+  "screwdriver": {
+   "model": "screwdriver",
+   "at": [
+    "-105 mm",
+    "60 mm",
+    "pipe.zmin"
+   ],
+   "turn": [
+    0,
+    0,
+    "20 deg"
+   ]
+  },
+  "pencil": {
+   "model": "pencil",
+   "at": [
+    "100 mm",
+    "-10 mm",
+    "pipe.zmin"
+   ],
+   "turn": [
+    0,
+    0,
+    "-25 deg"
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "20 deg",
+   "12 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "collar.zmax - 12 mm"
+  ],
+  "span": "190 mm"
+ },
+ "scenes": [
+  {
+   "title": "Kappe schrauben",
+   "duration": "10 s",
+   "expect": [
+    "joint of schrauben under 100 deg"
+   ],
+   "inputs": [
+    "15 mm <= pipe.pipe_d",
+    "pipe.pipe_d <= 32 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "3.6 s",
+     "drive": "schrauben",
+     "to": "(22 mm) / collar.pitch * 360 deg",
+     "grip": "cap",
+     "button": "Kappe abschrauben"
+    },
+    {
+     "t": "5 s",
+     "for": "3.6 s",
+     "drive": "schrauben",
+     "to": "(0.5 mm) / collar.pitch * 360 deg",
+     "grip": "cap",
+     "button": "Kappe aufschrauben",
+     "hold": "0.4 s"
+    }
+   ],
+   "joints": {
+    "schrauben": {
+     "start": "(0.2 mm) / collar.pitch * 360 deg",
+     "sound": "plain",
+     "friction": "0.02 N·m",
+     "damping": "0.00002 N·m·s/deg"
+    }
+   }
+  },
+  {
+   "title": "Stange herausziehen",
+   "duration": "9 s",
+   "expect": [
+    "cap on floor",
+    "rod on floor"
+   ],
+   "inputs": [
+    "rod.rod_d < pipe.pipe_d - 2 * pipe.wall"
+   ],
+   "design": {
+    "fixed": true,
+    "hollow": [
+     "collar",
+     "pipe",
+     "cap"
+    ],
+    "loose": [
+     "cap",
+     "rod"
+    ]
+   },
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "2.2 s",
+     "carry": "cap",
+     "to": [
+      "-55 mm",
+      "-15 mm",
+      "pipe.zmin + 1 mm"
+     ],
+     "button": "Kappe ablegen"
+    },
+    {
+     "t": "3.6 s",
+     "for": "2.2 s",
+     "carry": "rod",
+     "to": [
+      0,
+      0,
+      "collar.zmax + rod.length + 6 mm"
+     ],
+     "lift": 0,
+     "hand": false,
+     "hold": "0.4 s",
+     "button": "Stange herausziehen"
+    },
+    {
+     "t": "5.9 s",
+     "for": "2 s",
+     "carry": "rod",
+     "to": [
+      "45 mm",
+      "-15 mm",
+      "pipe.zmin + rod.length + 1 mm"
+     ],
+     "lift": "3 mm",
+     "hand": false
+    }
+   ],
+   "camera": {
+    "from": [
+     "20 deg",
+     "12 deg"
+    ],
+    "at": [
+     0,
+     0,
+     "collar.zmax + 12 mm"
+    ],
+    "span": "290 mm"
+   }
+  }
+ ]
+}

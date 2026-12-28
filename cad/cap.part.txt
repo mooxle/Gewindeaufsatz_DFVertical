@@ -1,0 +1,44 @@
+partdown 3
+part "Gewindekappe" {
+  material "PETG"
+  color "#dd6a35"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param pipe_d = 20 mm in 15..32 mm "Rohr-Außendurchmesser"
+  use collar = part("collar.part", pipe_d: pipe_d)
+  param play = 0.5 mm in 0.2..1 mm "Gewindespiel (Durchmesser)"
+  param top_t = 3.2 mm in 2.4..6 mm "Deckelstärke"
+  param flutes: count = 24 in 8..40 "Griffrillen"
+
+  let thread_r = collar.thread_r + play / 2
+  let hole_r = thread_r - collar.tooth
+  let outer_r = collar.flange_r
+  let relief_top = collar.total_h - collar.flange_h + 1 mm
+  let relief_low = relief_top - 5 mm
+  let total_h = relief_top + top_t
+
+  // Außenform: Schulter beginnt mit 45 Grad, damit sie kopfüber sauber druckt
+  sketch body_plan on xz {
+    body_shape = polygon([[0, 0], [outer_r - 0.6 mm, 0], [outer_r, 0.6 mm], [outer_r, total_h - 4 mm], [outer_r - 4 mm, total_h], [0, total_h]], corner: [0, 0, 0, 4 mm, 0, 0])
+  }
+  body = revolve(body_plan, axis: y)
+
+  // Senkrechte Griffrillen
+  sketch flute_plan on xy { flute_shape = spin(circle(d: 3 mm, center: [outer_r + 0.8 mm, 0]), count: flutes) }
+  grip = cut(flute_plan)
+
+  // Innenraum mit Freistich hinter dem Gewinde, damit die Kappe bis zum Bund läuft
+  sketch bore_plan on xz {
+    bore_shape = polygon([[0, 0], [thread_r + 0.3 mm, 0], [hole_r, collar.tooth + 0.3 mm], [hole_r, relief_low - collar.tooth - 0.1 mm], [thread_r + 0.1 mm, relief_low + 0.1 mm], [thread_r + 0.1 mm, relief_top - 1 mm], [thread_r - 0.9 mm, relief_top], [0, relief_top]])
+  }
+  bore = cut(bore_plan, axis: y)
+
+  // Innengewinde passend zur Hülse
+  turns = thread(bore.wall(edge[2]), pitch: collar.pitch, depth: collar.tooth, angle: 90 deg, root: 0.4 mm, from: body.bottom)
+
+  // Drehlage, in der die Gewindegänge ineinandergreifen
+  let phase = 22 deg
+  frame rim = place(origin: [0, 0, 0], z: [0, 0, -1], x: [cos(phase), sin(phase), 0])
+  frame print_bed = place(body.top, at: [0, 0])
+}

@@ -1,0 +1,43 @@
+partdown 3
+part "Gewindehülse" {
+  material "PETG"
+  color "#e8e2d4"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param pipe_d = 20 mm in 15..32 mm "Rohr-Außendurchmesser"
+  param glue_gap = 0.4 mm in 0.1..1 mm "Klebespalt (Durchmesser)"
+  param pocket = 19 mm in 10..40 mm "Einstecktiefe"
+  param lip = 1.2 mm in 0.8..3 mm "Anschlag innen"
+  param flange_h = 4 mm in 2..10 mm "Bundhöhe"
+
+  let bore_r = (pipe_d + glue_gap) / 2
+  // why: Zahnform und Freistiche sind auf genau diese Steigung abgestimmt
+  let pitch = 3 mm
+  let tooth = 1.1 mm
+  let thread_r = bore_r + 3.8 mm
+  let flange_r = thread_r + 3 mm
+  let neck_h = 3 mm
+  let total_h = pocket + 3 mm
+
+  // Bund, Hals und Gewindezapfen in einem Zug
+  sketch body_plan on xz {
+    body_shape = polygon([[0, 0], [flange_r - 0.6 mm, 0], [flange_r, 0.6 mm], [flange_r, flange_h - 0.6 mm], [flange_r - 0.6 mm, flange_h], [thread_r - tooth - 0.1 mm, flange_h], [thread_r - tooth - 0.1 mm, flange_h + neck_h - tooth - 0.1 mm], [thread_r, flange_h + neck_h], [thread_r, total_h - tooth - 0.2 mm], [thread_r - tooth - 0.2 mm, total_h], [0, total_h]])
+  }
+  body = revolve(body_plan, axis: y)
+
+  // why: Durchgang von 18 mm, weil der Nutzer eine 16,2-mm-Stange herausziehen will
+  // Tasche für das Rohr; die 45-Grad-Schräge oben ist der Anschlag und druckt ohne Stützen
+  sketch bore_plan on xz {
+    bore_shape = polygon([[0, 0], [bore_r + 0.8 mm, 0], [bore_r, 0.8 mm], [bore_r, pocket], [bore_r - lip, pocket + lip], [bore_r - lip, total_h], [0, total_h]])
+  }
+  bore = cut(bore_plan, axis: y)
+
+  // Grobes Gewinde mit 45-Grad-Flanken
+  turns = thread(body.side(edge[7]), pitch: pitch, depth: tooth, angle: 90 deg, root: 0.4 mm, from: body.top)
+
+  frame seat = place(origin: [0, 0, flange_h], z: [0, 0, 1], x: [1, 0, 0])
+  // Hier stößt die Außenkante des Rohrs an die Schräge
+  frame pipe_stop = place(origin: [0, 0, pocket + glue_gap / 2], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

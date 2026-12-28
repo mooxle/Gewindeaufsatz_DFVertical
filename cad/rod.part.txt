@@ -1,0 +1,16 @@
+partdown 3
+part "Stange" {
+  material "304 stainless"
+  color "#8b949c"
+  bought
+  designation "Vorhandene Stange, 16,2 mm"
+
+  param rod_d = 16.2 mm in 5..28 mm "Stangendurchmesser"
+  param length = 58 mm in 20..200 mm "Gezeigte Länge"
+
+  // rough: Nur ein kurzes Stück der vorhandenen Stange, Werkstoff und Länge sind geraten
+  sketch disc_plan on xy { disc = circle(d: rod_d) }
+  stange = extrude(disc_plan, length, down: true)
+  kante = chamfer(edges(stange.top, stange.sides), 0.6 mm)
+  frame ende = place(stange.top, at: [0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Isolierrohr" {
+  material "PVC" (density: 1400 kg/m3)
+  color "#b9bdc0"
+  bought
+  designation "Elektro-Installationsrohr M20, 20 mm außen"
+
+  param pipe_d = 20 mm in 15..32 mm "Rohr-Außendurchmesser"
+  param wall = 1.64 mm in 1..4 mm "Rohr-Wandstärke"
+  param length = 60 mm in 30..200 mm "Gezeigte Länge"
+
+  let pipe_id = pipe_d - 2 * wall
+  // Nur ein kurzes Stück deines Rohrs, damit man den Sitz sieht
+  sketch ring_plan on xy { ring_shape = circle(d: pipe_d) - circle(d: pipe_id) }
+  rohr = extrude(ring_plan, length, down: true)
+  frame rohrende = place(rohr.top, at: [0, 0])
+}

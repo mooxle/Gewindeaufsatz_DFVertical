@@ -1,0 +1,17 @@
+partdown 3
+assembly "Gewindeaufsatz für 20-mm-Rohr" {
+  param pipe_d = 20 mm in 15..32 mm "Rohr-Außendurchmesser"
+  param pipe_wall = 1.64 mm in 1..4 mm "Rohr-Wandstärke"
+  param rod_d = 16.2 mm in 5..28 mm "Stangendurchmesser"
+  use collar = part("collar.part", pipe_d: pipe_d)
+  use pipe = part("pipe.part", pipe_d: pipe_d, wall: pipe_wall)
+  use rod = part("rod.part", rod_d: rod_d)
+  use cap = part("cap.part", pipe_d: pipe_d)
+
+  // Das Rohr steckt bis zum Anschlag in der Hülse und wird dort verklebt
+  joint kleben = fixed(collar.pipe_stop, pipe.rohrende, same_way: true)
+  // Die Stange lässt sich nach oben durch die offene Hülse herausziehen
+  joint stange = prismatic(pipe.rohrende, rod.ende, same_way: true, limit: 0..60 mm)
+  // Die Kappe schraubt sich mit 3 mm je Umdrehung auf
+  joint schrauben = cylindrical(collar.seat, cap.rim, pitch: collar.pitch, limit: 0..3600 deg, at: 3120 deg)
+}
