@@ -1,0 +1,16 @@
+partdown 3
+part "Gewindekappe" {
+  material "PETG"
+  color "#dd6a35"
+  bought
+  designation "Vorhandene Gewindekappe, 34 mm"
+  // rough: ohne Gewinde, nur zur Ansicht
+  sketch plan on xy { outline = circle(d: 34 mm) }
+  body = extrude(plan, 22.2 mm)
+  soft = chamfer(edges(body.top), 3 mm)
+  sketch flute_plan on xy { flutes = spin(circle(d: 3 mm, center: [17.8 mm, 0]), count: 24) }
+  flutes = cut(flute_plan)
+  sketch bore_plan on body.bottom { bore = circle(d: 28.5 mm) }
+  bore = cut(bore_plan, depth: 19 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

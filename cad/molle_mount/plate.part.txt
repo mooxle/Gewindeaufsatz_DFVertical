@@ -1,0 +1,41 @@
+partdown 3
+part "Gegenplatte" {
+  material "PETG"
+  color "#a39468"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  param strip_h = 25 mm in 20..40 mm "Höhe des MOLLE-Stegs"
+  param strip_t = 1.5 mm in 0.8..3 mm "Dicke des MOLLE-Stegs"
+  param plate_w = 26 mm in 18..36 mm "Breite, kleiner als das Fenster"
+  param thick = 4.6 mm in 4..6 mm "Dicke hinter dem Steg"
+
+  let screw_z = strip_h / 2 + 6 mm
+  let half_h = screw_z + 6.5 mm
+  // why: 0,2 mm weniger als der Steg, damit er geklemmt wird
+  let step = strip_t - 0.2 mm
+  let floor_y = 3.3 mm
+
+  // Liegt zwischen Steg und Rucksack; z = 0 ist die Rucksackseite
+  let cx = plate_w / 2
+  // why: 45-Grad-Ecken, weil die Platte hochkant gedruckt wird
+  sketch plan on xy { outline = polygon([[-cx, -half_h + 6 mm], [-cx + 6 mm, -half_h], [cx - 6 mm, -half_h], [cx, -half_h + 6 mm], [cx, half_h - 6 mm], [cx - 6 mm, half_h], [-cx + 6 mm, half_h], [-cx, half_h - 6 mm]]) }
+  plate = extrude(plan, thick + step)
+  soft_rims = chamfer(edges(plate.top) + edges(plate.bottom), 0.6 mm)
+
+  // Der Steg liegt vertieft, die Enden greifen darüber und darunter ein
+  sketch strip_plan on plate.top { strip = rect(plate_w + 4 mm, strip_h + 1.6 mm) }
+  strip_bed = cut(strip_plan, depth: step)
+
+  // M4-Löcher und Sechskanttaschen auf der Rucksackseite
+  sketch hole_plan on xy { holes = repeat(circle(d: 4.4 mm), at: [[0, -screw_z], [0, screw_z]]) }
+  holes = cut(hole_plan)
+  sketch nut_plan on xy(floor_y) { hexes = repeat(ngon(6, across: 7.2 mm), at: [[0, -screw_z], [0, screw_z]]) }
+  nut_pockets = cut(nut_plan, depth: floor_y + 1 mm)
+
+  frame steg = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_a = place(origin: [0, screw_z, floor_y], z: [0, 0, -1], x: [1, 0, 0])
+  frame nut_b = place(origin: [0, -screw_z, floor_y], z: [0, 0, -1], x: [1, 0, 0])
+  // why: Hochkant drucken, sonst ziehen die Schrauben die Druckschichten auseinander
+  frame print_bed = place(plate.left, at: [0, 0])
+}

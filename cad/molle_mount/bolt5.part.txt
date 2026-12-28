@@ -1,0 +1,15 @@
+partdown 3
+part "Zylinderschraube M5 x 20" {
+  material "304 stainless"
+  color "#b8bcc0"
+  bought
+  designation "ISO 4762 M5 x 20"
+  // rough: Gewinde ist glatt gezeichnet
+  sketch shaft_plan on xy { shaft = circle(d: 5 mm) }
+  shaft = extrude(shaft_plan, 20 mm, down: true)
+  sketch head_plan on xy { head = circle(d: 8.5 mm) }
+  head = extrude(head_plan, 5 mm)
+  sketch key_plan on head.top { key = ngon(6, across: 4 mm) }
+  key = cut(key_plan, depth: 2.5 mm)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

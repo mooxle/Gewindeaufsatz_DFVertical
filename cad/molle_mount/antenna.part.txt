@@ -1,0 +1,15 @@
+partdown 3
+part "Teleskopstrahler" {
+  material "304 stainless"
+  color "#d5d8da"
+  bought
+  designation "Vorhandener Teleskopstrahler, 16,2 mm"
+  // rough: nur eine glatte Hülle; die Masse ist geschätzt
+  mass 250 g
+  param rod_d = 16.2 mm in 8..22 mm "Durchmesser"
+  param length = 480 mm in 200..1100 mm "Länge eingeschoben"
+  sketch plan on xy { disc = circle(d: rod_d) }
+  rod = extrude(plan, length)
+  soft = chamfer(edges(rod.top), 1 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

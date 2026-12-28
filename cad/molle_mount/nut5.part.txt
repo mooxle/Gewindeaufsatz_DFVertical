@@ -1,0 +1,10 @@
+partdown 3
+part "Selbstsichernde Mutter M5" {
+  material "304 stainless"
+  color "#b8bcc0"
+  bought
+  designation "ISO 10511 M5"
+  sketch plan on xy { outline = ngon(6, across: 8 mm) - circle(d: 5.02 mm) }
+  nut = extrude(plan, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

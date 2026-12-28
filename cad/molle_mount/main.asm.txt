@@ -1,0 +1,55 @@
+partdown 3
+assembly "MOLLE-Halter für 20-mm-Antennenrohr" {
+  param pipe_d = 20 mm in 16..26 mm "Rohr-Außendurchmesser"
+  param pipe_l = 492 mm in 300..1200 mm "Rohrlänge ohne Kappe"
+  param strip_h = 25 mm in 20..40 mm "Höhe des MOLLE-Stegs"
+  param strip_t = 1.5 mm in 0.8..3 mm "Dicke des MOLLE-Stegs"
+  param span = 145 mm in 120..170 mm "Oberstes bis viertes Band"
+  use pack = part("pack.part", strip_h: strip_h, strip_t: strip_t, span: span)
+  use holder_low = part("holder.part", pipe_d: pipe_d, strip_h: strip_h)
+  use plate_low = part("plate.part", strip_h: strip_h, strip_t: strip_t)
+  use bolt_low = part("bolt5.part")
+  use nut_low = part("nut5.part")
+  use screw_low_a = part("screw4.part")
+  use screw_low_b = part("screw4.part")
+  use small_nut_low_a = part("nut4.part")
+  use small_nut_low_b = part("nut4.part")
+  use holder_high = part("holder.part", pipe_d: pipe_d, strip_h: strip_h)
+  use plate_high = part("plate.part", strip_h: strip_h, strip_t: strip_t)
+  use bolt_high = part("bolt5.part")
+  use nut_high = part("nut5.part")
+  use screw_high_a = part("screw4.part")
+  use screw_high_b = part("screw4.part")
+  use small_nut_high_a = part("nut4.part")
+  use small_nut_high_b = part("nut4.part")
+  use tube = part("tube.part", pipe_d: pipe_d, length: pipe_l)
+  use antenna = part("antenna.part", length: pipe_l - 12 mm)
+  use cap = part("cap.part")
+  use endcap = part("endcap.part", pipe_d: pipe_d)
+
+  // Unterer Halter: vorn auf dem Steg, die Gegenplatte dahinter, je eine Schraube darüber und darunter
+  joint holder_low_on = fixed(pack.seat_low, holder_low.rucksack)
+  joint plate_low_on = fixed(pack.back_low, plate_low.steg)
+  joint screw_low_a_in = fixed(holder_low.screw_low, screw_low_a.under_head)
+  joint screw_low_b_in = fixed(holder_low.screw_high, screw_low_b.under_head)
+  joint small_nut_low_a_in = fixed(plate_low.nut_a, small_nut_low_a.seat)
+  joint small_nut_low_b_in = fixed(plate_low.nut_b, small_nut_low_b.seat)
+  joint nut_low_in = fixed(holder_low.nut_seat, nut_low.seat)
+  joint bolt_low_in = fixed(holder_low.bolt_seat, bolt_low.under_head)
+  // Oberer Halter: vorn auf dem Steg, die Gegenplatte dahinter, je eine Schraube darüber und darunter
+  joint holder_high_on = fixed(pack.seat_high, holder_high.rucksack)
+  joint plate_high_on = fixed(pack.back_high, plate_high.steg)
+  joint screw_high_a_in = fixed(holder_high.screw_low, screw_high_a.under_head)
+  joint screw_high_b_in = fixed(holder_high.screw_high, screw_high_b.under_head)
+  joint small_nut_high_a_in = fixed(plate_high.nut_a, small_nut_high_a.seat)
+  joint small_nut_high_b_in = fixed(plate_high.nut_b, small_nut_high_b.seat)
+  joint nut_high_in = fixed(holder_high.nut_seat, nut_high.seat)
+  joint bolt_high_in = fixed(holder_high.bolt_seat, bolt_high.under_head)
+  // Das Rohr ist in beiden Haltern festgeklemmt, das untere Ende sitzt 10 mm über dem Rucksackboden, damit die Bodenkappe nicht aufstößt
+  joint rohr = fixed(holder_low.rohr, tube.bottom, same_way: true, offset_b: place(origin: [0, 0, 210 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  // Unten aufgeklebt: verschließt das Rohr und trägt den Strahler
+  joint boden = fixed(tube.bottom, endcap.seat, same_way: true)
+  // Kappe abschrauben, dann den Strahler nach oben herausziehen
+  joint kappe = cylindrical(tube.cap_seat, cap.seat, same_way: true, pitch: 3 mm, limit: 0..1980 deg)
+  joint strahler = prismatic(tube.bottom, antenna.foot, same_way: true, limit: 0..485 mm)
+}

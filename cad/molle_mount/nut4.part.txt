@@ -1,0 +1,10 @@
+partdown 3
+part "Mutter M4" {
+  material "304 stainless"
+  color "#b8bcc0"
+  bought
+  designation "ISO 4032 M4"
+  sketch plan on xy { outline = ngon(6, across: 7 mm) - circle(d: 4.02 mm) }
+  nut = extrude(plan, 3.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,617 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "about": "Kappe ab, Strahler oben heraus",
+ "place": "campsite",
+ "design": {
+  "fixed": true,
+  "hollow": [
+   "tube",
+   "cap",
+   "endcap"
+  ],
+  "loose": [
+   "cap",
+   "antenna"
+  ],
+  "standIns": {
+   "holder_low": [],
+   "holder_high": [],
+   "tube": [
+    {
+     "box": [
+      "tube.wall",
+      "2 * ((tube.pipe_d / 2 - tube.wall) + tube.wall) * 0.41421",
+      "tube.length"
+     ],
+     "at": [
+      "1.0 * ((tube.pipe_d / 2 - tube.wall) + tube.wall / 2)",
+      "0.0 * ((tube.pipe_d / 2 - tube.wall) + tube.wall / 2)",
+      "tube.length / 2"
+     ],
+     "turn": [
+      0,
+      0,
+      "0.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "tube.wall",
+      "2 * ((tube.pipe_d / 2 - tube.wall) + tube.wall) * 0.41421",
+      "tube.length"
+     ],
+     "at": [
+      "0.70711 * ((tube.pipe_d / 2 - tube.wall) + tube.wall / 2)",
+      "0.70711 * ((tube.pipe_d / 2 - tube.wall) + tube.wall / 2)",
+      "tube.length / 2"
+     ],
+     "turn": [
+      0,
+      0,
+      "45.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "tube.wall",
+      "2 * ((tube.pipe_d / 2 - tube.wall) + tube.wall) * 0.41421",
+      "tube.length"
+     ],
+     "at": [
+      "0.0 * ((tube.pipe_d / 2 - tube.wall) + tube.wall / 2)",
+      "1.0 * ((tube.pipe_d / 2 - tube.wall) + tube.wall / 2)",
+      "tube.length / 2"
+     ],
+     "turn": [
+      0,
+      0,
+      "90.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "tube.wall",
+      "2 * ((tube.pipe_d / 2 - tube.wall) + tube.wall) * 0.41421",
+      "tube.length"
+     ],
+     "at": [
+      "-0.70711 * ((tube.pipe_d / 2 - tube.wall) + tube.wall / 2)",
+      "0.70711 * ((tube.pipe_d / 2 - tube.wall) + tube.wall / 2)",
+      "tube.length / 2"
+     ],
+     "turn": [
+      0,
+      0,
+      "135.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "tube.wall",
+      "2 * ((tube.pipe_d / 2 - tube.wall) + tube.wall) * 0.41421",
+      "tube.length"
+     ],
+     "at": [
+      "-1.0 * ((tube.pipe_d / 2 - tube.wall) + tube.wall / 2)",
+      "0.0 * ((tube.pipe_d / 2 - tube.wall) + tube.wall / 2)",
+      "tube.length / 2"
+     ],
+     "turn": [
+      0,
+      0,
+      "180.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "tube.wall",
+      "2 * ((tube.pipe_d / 2 - tube.wall) + tube.wall) * 0.41421",
+      "tube.length"
+     ],
+     "at": [
+      "-0.70711 * ((tube.pipe_d / 2 - tube.wall) + tube.wall / 2)",
+      "-0.70711 * ((tube.pipe_d / 2 - tube.wall) + tube.wall / 2)",
+      "tube.length / 2"
+     ],
+     "turn": [
+      0,
+      0,
+      "225.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "tube.wall",
+      "2 * ((tube.pipe_d / 2 - tube.wall) + tube.wall) * 0.41421",
+      "tube.length"
+     ],
+     "at": [
+      "-0.0 * ((tube.pipe_d / 2 - tube.wall) + tube.wall / 2)",
+      "-1.0 * ((tube.pipe_d / 2 - tube.wall) + tube.wall / 2)",
+      "tube.length / 2"
+     ],
+     "turn": [
+      0,
+      0,
+      "270.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "tube.wall",
+      "2 * ((tube.pipe_d / 2 - tube.wall) + tube.wall) * 0.41421",
+      "tube.length"
+     ],
+     "at": [
+      "0.70711 * ((tube.pipe_d / 2 - tube.wall) + tube.wall / 2)",
+      "-0.70711 * ((tube.pipe_d / 2 - tube.wall) + tube.wall / 2)",
+      "tube.length / 2"
+     ],
+     "turn": [
+      0,
+      0,
+      "315.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "6 mm",
+      "2 * ((tube.pipe_d / 2) + 6 mm) * 0.41421",
+      "4 mm"
+     ],
+     "at": [
+      "1.0 * ((tube.pipe_d / 2) + 6 mm / 2)",
+      "0.0 * ((tube.pipe_d / 2) + 6 mm / 2)",
+      "tube.length - 17 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "0.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "6 mm",
+      "2 * ((tube.pipe_d / 2) + 6 mm) * 0.41421",
+      "4 mm"
+     ],
+     "at": [
+      "0.70711 * ((tube.pipe_d / 2) + 6 mm / 2)",
+      "0.70711 * ((tube.pipe_d / 2) + 6 mm / 2)",
+      "tube.length - 17 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "45.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "6 mm",
+      "2 * ((tube.pipe_d / 2) + 6 mm) * 0.41421",
+      "4 mm"
+     ],
+     "at": [
+      "0.0 * ((tube.pipe_d / 2) + 6 mm / 2)",
+      "1.0 * ((tube.pipe_d / 2) + 6 mm / 2)",
+      "tube.length - 17 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "90.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "6 mm",
+      "2 * ((tube.pipe_d / 2) + 6 mm) * 0.41421",
+      "4 mm"
+     ],
+     "at": [
+      "-0.70711 * ((tube.pipe_d / 2) + 6 mm / 2)",
+      "0.70711 * ((tube.pipe_d / 2) + 6 mm / 2)",
+      "tube.length - 17 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "135.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "6 mm",
+      "2 * ((tube.pipe_d / 2) + 6 mm) * 0.41421",
+      "4 mm"
+     ],
+     "at": [
+      "-1.0 * ((tube.pipe_d / 2) + 6 mm / 2)",
+      "0.0 * ((tube.pipe_d / 2) + 6 mm / 2)",
+      "tube.length - 17 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "180.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "6 mm",
+      "2 * ((tube.pipe_d / 2) + 6 mm) * 0.41421",
+      "4 mm"
+     ],
+     "at": [
+      "-0.70711 * ((tube.pipe_d / 2) + 6 mm / 2)",
+      "-0.70711 * ((tube.pipe_d / 2) + 6 mm / 2)",
+      "tube.length - 17 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "225.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "6 mm",
+      "2 * ((tube.pipe_d / 2) + 6 mm) * 0.41421",
+      "4 mm"
+     ],
+     "at": [
+      "-0.0 * ((tube.pipe_d / 2) + 6 mm / 2)",
+      "-1.0 * ((tube.pipe_d / 2) + 6 mm / 2)",
+      "tube.length - 17 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "270.0 deg"
+     ]
+    },
+    {
+     "box": [
+      "6 mm",
+      "2 * ((tube.pipe_d / 2) + 6 mm) * 0.41421",
+      "4 mm"
+     ],
+     "at": [
+      "0.70711 * ((tube.pipe_d / 2) + 6 mm / 2)",
+      "-0.70711 * ((tube.pipe_d / 2) + 6 mm / 2)",
+      "tube.length - 17 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "315.0 deg"
+     ]
+    }
+   ]
+  }
+ },
+ "props": {
+  "bench": {
+   "at": [
+    "470 mm",
+    "-40 mm",
+    0
+   ],
+   "material": "oak",
+   "mass": "14 kg",
+   "shapes": [
+    {
+     "box": [
+      "580 mm",
+      "240 mm",
+      "36 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "242 mm"
+     ],
+     "round": "6 mm",
+     "color": "#a67c4e"
+    },
+    {
+     "box": [
+      "40 mm",
+      "210 mm",
+      "224 mm"
+     ],
+     "at": [
+      "-220 mm",
+      0,
+      "112 mm"
+     ],
+     "round": "4 mm",
+     "color": "#8a6a45"
+    },
+    {
+     "box": [
+      "40 mm",
+      "210 mm",
+      "224 mm"
+     ],
+     "at": [
+      "220 mm",
+      0,
+      "112 mm"
+     ],
+     "round": "4 mm",
+     "color": "#8a6a45"
+    }
+   ]
+  },
+  "handle": {
+   "on": "pack",
+   "at": [
+    0,
+    "90 mm",
+    "pack.zmax"
+   ],
+   "material": "nylon",
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-60 mm",
+       0,
+       "-3 mm"
+      ],
+      [
+       "-45 mm",
+       0,
+       "24 mm"
+      ],
+      [
+       0,
+       0,
+       "31 mm"
+      ],
+      [
+       "45 mm",
+       0,
+       "24 mm"
+      ],
+      [
+       "60 mm",
+       0,
+       "-3 mm"
+      ]
+     ],
+     "d": "9 mm",
+     "color": "#7d7350",
+     "ghost": true
+    }
+   ]
+  },
+  "mug": {
+   "model": "mug",
+   "at": [
+    "690 mm",
+    "20 mm",
+    "261 mm"
+   ]
+  },
+  "water_bottle": {
+   "model": "water_bottle",
+   "at": [
+    "-260 mm",
+    "30 mm",
+    0
+   ]
+  }
+ },
+ "grips": {
+  "cap": {
+   "kind": "claw",
+   "at": [
+    0,
+    0,
+    "16 mm"
+   ],
+   "from": [
+    0.4,
+    -0.3,
+    1
+   ]
+  },
+  "antenna": {
+   "kind": "pinch",
+   "at": [
+    0,
+    0,
+    "antenna.length - 5 mm"
+   ],
+   "from": [
+    0.8,
+    -0.3,
+    0.6
+   ],
+   "thumb": [
+    0,
+    -1,
+    0
+   ]
+  },
+  "design": {
+   "kind": "hook",
+   "at": [
+    0,
+    "90 mm",
+    "488 mm"
+   ],
+   "from": [
+    0,
+    0.2,
+    1
+   ],
+   "thumb": [
+    1,
+    0,
+    0
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "16 deg",
+   "9 deg"
+  ],
+  "at": [
+   "200 mm",
+   0,
+   "330 mm"
+  ],
+  "span": "1400 mm"
+ },
+ "scenes": [
+  {
+   "title": "Strahler herausholen",
+   "duration": "14 s",
+   "expect": [
+    "cap on bench",
+    "antenna on bench",
+    "design stays upright"
+   ],
+   "inputs": [
+    "antenna.rod_d < tube.pipe_d - 2 * tube.wall",
+    "300 mm <= tube.length <= 560 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "2.2 s",
+     "carry": "cap",
+     "to": [
+      "240 mm",
+      "-110 mm",
+      "262 mm"
+     ],
+     "button": "Strahler herausholen"
+    },
+    {
+     "t": "3.6 s",
+     "for": "2.6 s",
+     "carry": "antenna",
+     "to": [
+      0,
+      "(tube.ymin + tube.ymax) / 2",
+      "tube.zmax + 12 mm"
+     ],
+     "lift": 0,
+     "hand": false,
+     "hold": "0.4 s"
+    },
+    {
+     "t": "6.4 s",
+     "for": "3 s",
+     "carry": "antenna",
+     "to": [
+      "200 mm",
+      "-30 mm",
+      "271 mm"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "lift": "20 mm",
+     "hand": false
+    }
+   ]
+  },
+  {
+   "title": "Rucksack anheben",
+   "duration": "8 s",
+   "design": {
+    "fixed": false,
+    "hollow": [
+     "tube",
+     "cap",
+     "endcap"
+    ],
+    "loose": []
+   },
+   "expect": [
+    "design stays upright",
+    "design on floor"
+   ],
+   "inputs": [],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "1.4 s",
+     "carry": "design",
+     "to": [
+      0,
+      0,
+      "220 mm"
+     ],
+     "lift": 0,
+     "hold": "0.3 s",
+     "button": "Anheben und absetzen"
+    },
+    {
+     "t": "2.4 s",
+     "for": "0.7 s",
+     "carry": "design",
+     "to": [
+      "-90 mm",
+      0,
+      "220 mm"
+     ],
+     "turn": [
+      0,
+      "14 deg",
+      0
+     ],
+     "lift": 0,
+     "hold": "0.1 s"
+    },
+    {
+     "t": "3.3 s",
+     "for": "0.9 s",
+     "carry": "design",
+     "to": [
+      "30 mm",
+      0,
+      "230 mm"
+     ],
+     "turn": [
+      0,
+      "-12 deg",
+      0
+     ],
+     "lift": 0,
+     "hold": "0.1 s"
+    },
+    {
+     "t": "4.6 s",
+     "for": "1.6 s",
+     "carry": "design",
+     "to": [
+      0,
+      0,
+      "1 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "lift": 0
+    }
+   ]
+  }
+ ]
+}

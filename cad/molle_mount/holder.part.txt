@@ -1,0 +1,73 @@
+partdown 3
+part "Rohrhalter" {
+  material "PETG"
+  color "#a39468"
+  made by print(walls: 5, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+
+  param pipe_d = 20 mm in 16..26 mm "Rohr-Außendurchmesser"
+  param strip_h = 25 mm in 20..40 mm "Höhe des MOLLE-Stegs"
+  param play = 0.4 mm in 0.2..1 mm "Spiel des Rohrs, wenn offen"
+  param band = 4 mm in 3..6 mm "Dicke des Klemmbands"
+
+  let bore_r = (pipe_d + play) / 2
+  // why: 8 mm, damit die 34-mm-Kappe nicht am Rucksack streift
+  let base = 8 mm
+  let axis_y = base + bore_r
+  let outer_r = bore_r + band
+  let gap = 3 mm
+  // why: Die M4-Schrauben brauchen 6 mm Abstand zum Steg, sonst bricht die Gegenplatte neben der Mutter
+  let screw_z = strip_h / 2 + 6 mm
+  let tall = 2 * screw_z + 15 mm
+  let bolt_x = bore_r + 6.4 mm
+  let right = bolt_x + 6.6 mm
+  let left = outer_r + 4.8 mm
+  let bolt_floor = axis_y + gap / 2 + 4.3 mm
+  let ear_front = bolt_floor + 5.2 mm
+  let nut_y = axis_y - gap / 2 - 4.7 mm
+  // why: 4 mm, damit die M4 x 10 hinten nicht aus der Mutter in den Rucksack ragt
+  let head_floor = 4 mm
+
+  // Klemmband, Rückplatte und Ohren in einem Zug; so liegen die Druckschichten rund ums Rohr
+  sketch body_plan on xy(-tall / 2) {
+    ring_out = circle(r: outer_r, center: [0, -axis_y])
+    back_pad = rect(left + 4 mm, base + 1 mm, center: [2 mm - left / 2, -(base + 1 mm) / 2])
+    ears = rect(right, ear_front, center: [right / 2, -ear_front / 2])
+    bore = circle(r: bore_r, center: [0, -axis_y])
+    slit = rect(right + 4 mm, gap, center: [right / 2 + 2 mm, -axis_y])
+    outline = round(ring_out + back_pad + ears, 2.5 mm) - bore - slit
+  }
+  body = extrude(body_plan, tall)
+
+  // Weiche Kanten oben und unten, zugleich Einführhilfe fürs Rohr
+  soft_top = chamfer(edges(body.top), 1 mm)
+  soft_bottom = chamfer(edges(body.bottom), 0.8 mm)
+
+  // Schräge Ecken, damit nichts an Ästen hängen bleibt
+  sketch silhouette on xz {
+    shape = polygon([[-left, -tall / 2 + 5 mm], [-left + 5 mm, -tall / 2], [right - 8 mm, -tall / 2], [right, -tall / 2 + 8 mm], [right, tall / 2 - 8 mm], [right - 8 mm, tall / 2], [-left + 5 mm, tall / 2], [-left, tall / 2 - 5 mm]], corner: 2 mm)
+  }
+  corners = cut(silhouette, outside: true)
+
+  // Von vorn durchs Band erreicht der Inbusschlüssel die beiden M4-Schrauben
+  sketch access_plan on xz(60 mm) { access = repeat(circle(d: 8.6 mm), at: [[0, -screw_z], [0, screw_z]]) }
+  access = cut(access_plan, depth: 60 mm - head_floor)
+  sketch screw_plan on xz { screws = repeat(circle(d: 4.4 mm), at: [[0, -screw_z], [0, screw_z]]) }
+  screw_holes = cut(screw_plan)
+
+  // Klemmschraube M5, vorn versenkt; die Mutter liegt hinten in ihrer Tasche
+  sketch bolt_plan on xz { bolt = circle(d: 5.5 mm, center: [bolt_x, 0]) }
+  bolt_hole = cut(bolt_plan)
+  sketch head_plan on xz(60 mm) { head = circle(d: 9.2 mm, center: [bolt_x, 0]) }
+  head_pocket = cut(head_plan, depth: 60 mm - bolt_floor)
+  sketch nut_plan on xz(nut_y) { hexagon = ngon(6, across: 8.3 mm, center: [bolt_x, 0]) }
+  nut_pocket = cut(nut_plan, depth: nut_y + 1 mm)
+
+  frame rucksack = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame rohr = place(origin: [0, -axis_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_low = place(origin: [0, -head_floor, -screw_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_high = place(origin: [0, -head_floor, screw_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame bolt_seat = place(origin: [bolt_x, -bolt_floor, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame nut_seat = place(origin: [bolt_x, -nut_y, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

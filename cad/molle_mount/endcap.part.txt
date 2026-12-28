@@ -1,0 +1,49 @@
+partdown 3
+part "Bodenkappe" {
+  material "PETG"
+  color "#dd6a35"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param pipe_d = 20 mm in 16..26 mm "Rohr-Außendurchmesser"
+  param glue_gap = 0.4 mm in 0.1..1 mm "Klebespalt (Durchmesser)"
+  param pocket = 15 mm in 8..30 mm "Einstecktiefe"
+  param wall = 3 mm in 2.4..5 mm "Wandstärke"
+  param floor_t = 3 mm in 2..6 mm "Bodenstärke"
+  param drain_d = 4 mm in 3..6 mm "Ablaufloch"
+  param flutes: count = 18 in 8..30 "Griffrillen"
+
+  let bore_r = (pipe_d + glue_gap) / 2
+  let outer_r = bore_r + wall
+  let total_h = floor_t + pocket
+
+  // Außenform wie bei der Schraubkappe: 45-Grad-Schulter, die ohne Stützen druckt
+  sketch body_plan on xz {
+    body_shape = polygon([[0, 0], [outer_r - 3 mm, 0], [outer_r, 3 mm], [outer_r, total_h - 0.6 mm], [outer_r - 0.6 mm, total_h], [0, total_h]], corner: [0, 0, 3 mm, 0, 0, 0])
+  }
+  body = revolve(body_plan, axis: y)
+
+  // Senkrechte Griffrillen im Stil der Schraubkappe
+  sketch flute_plan on xy { flute_shape = spin(circle(d: 2.4 mm, center: [outer_r + 0.6 mm, 0]), count: flutes) }
+  grip = cut(flute_plan)
+
+  // Tasche für das Rohr; die Schräge am Rand hilft beim Aufstecken und nimmt Kleber auf
+  sketch bore_plan on xz {
+    bore_shape = polygon([[0, floor_t], [bore_r, floor_t], [bore_r, total_h - 0.8 mm], [bore_r + 0.8 mm, total_h], [0, total_h]])
+  }
+  bore = cut(bore_plan, axis: y)
+
+  // Kreuzrille im Boden: Der Strahler steht auf dem Loch, das Wasser läuft darunter hindurch
+  sketch groove_plan on xy(floor_t) {
+    groove_shape = rect(pipe_d - 2 mm, 2.4 mm) + rect(2.4 mm, pipe_d - 2 mm)
+  }
+  rillen = cut(groove_plan, depth: 1.2 mm)
+
+  // Ablauf, damit Wasser von einem nassen Strahler nicht in der Kappe stehen bleibt
+  sketch drain_plan on xy(floor_t) { drain_shape = circle(d: drain_d) }
+  ablauf = cut(drain_plan)
+
+  // Das Rohrende steht innen auf dem Boden auf
+  frame seat = place(origin: [0, 0, floor_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

@@ -1,0 +1,32 @@
+partdown 3
+part "Rucksack (vereinfacht)" {
+  material "Cordura" (density: 60 kg/m3)
+  color "#8f8560"
+  bought
+  designation "TT Essential Pack L MK II"
+  // rough: Hüllmaß 46 x 25 x 12 cm, Bänder 25 mm mit 40-mm-Schlaufen nach Angabe und Foto; Höhenlage geschätzt
+  param strip_h = 25 mm in 20..40 mm "Höhe der MOLLE-Bänder"
+  param strip_t = 1.5 mm in 0.8..3 mm "Dicke der Bänder"
+  param span = 145 mm in 120..170 mm "Oberstes bis viertes Band"
+  let step = span / 3
+  let mid_z = 220 mm
+  let col_x = 0 mm
+  sketch plan on xy { outline = rect(250 mm, 120 mm, center: [0, 60 mm], corner: 18 mm) }
+  body = extrude(plan, 460 mm)
+  crown = fillet(edges(body.top), 14 mm)
+  foot = fillet(edges(body.bottom), 9 mm)
+  // Platz hinter den Bändern, 5 Schlaufen nebeneinander; dazwischen sind sie festgenäht
+  sketch channel_plan on xz(-strip_t) { channels = repeat(rect(38 mm, 8 * step - strip_h), at: [[-80 mm, mid_z], [-40 mm, mid_z], [0, mid_z], [40 mm, mid_z], [80 mm, mid_z]]) }
+  channels = cut(channel_plan, depth: 6 mm)
+  // Lücken zwischen den Bändern
+  sketch window_plan on xz { windows = repeat(rect(200 mm, step - strip_h), at: row(from: [0, mid_z - 3.5 * step], to: [0, mid_z + 3.5 * step], count: 8)) }
+  windows = cut(window_plan, depth: strip_t + 6 mm)
+  // Waagerechter Reißverschluss der Fronttasche
+  sketch zip_plan on xz(-10 mm) { zip = rect(196 mm, 9 mm, center: [0, mid_z - 0.5 * step]) }
+  zip = extrude(zip_plan, 3 mm)
+  color zip "#5b5236"
+  frame seat_low = place(origin: [col_x, 0, mid_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame seat_high = place(origin: [col_x, 0, mid_z + 3 * step], z: [0, -1, 0], x: [1, 0, 0])
+  frame back_low = place(origin: [col_x, strip_t, mid_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame back_high = place(origin: [col_x, strip_t, mid_z + 3 * step], z: [0, 1, 0], x: [1, 0, 0])
+}

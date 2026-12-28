@@ -1,0 +1,32 @@
+{"title": "Build it", "about": "Drucken und am Rucksack montieren", "show": "build", "format": "4.160",
+ "buy": [
+  {"name": "{material}-Filament, khaki", "parts": ["holder.part", "plate.part"], "note": "Etwa {parts.mass as mass} für: {parts}. Gegenplatten hochkant auf der Schmalseite drucken, mit Brim; flach gedruckt halten sie weniger.", "inputs": ["material = PETG or ASA or ABS"]},
+  {"name": "{material}-Filament, orange", "parts": ["endcap.part"], "note": "Etwa {parts.mass as mass} für: {parts}. Mit dem geschlossenen Boden aufs Druckbett, ohne Stützen.", "inputs": ["material = PETG or ASA or ABS"]},
+  {"name": "2K-Epoxidkleber, etwa 30 Minuten offene Zeit", "note": "Für die Bodenkappe. PVC-Rohrkleber ist nur für PVC auf PVC gedacht.", "count": 1},
+  {"name": "Schleifpapier, Körnung 120", "count": 1},
+  {"name": "Isopropanol und fusselfreies Tuch"},
+  {"name": "Klebeband, schmal", "note": "Hält die M4-Muttern beim Einschieben fest."}],
+ "tools": ["Messschieber", "Inbusschlüssel 2,5 mm, lang", "Inbusschlüssel 4 mm", "Einweghandschuhe"],
+ "inputs": ["19 mm <= main.pipe_d <= 21 mm", "450 mm <= main.pipe_l <= 600 mm", "24 mm <= main.strip_h <= 26 mm", "1.2 mm <= main.strip_t <= 1.8 mm", "holder.material = PETG or ASA or ABS", "plate.material = PETG or ASA or ABS", "endcap.material = PETG or ASA or ABS", "0.3 mm <= endcap.glue_gap <= 0.6 mm", "10 mm <= endcap.pocket <= 20 mm"],
+ "before": [
+  {"title": "Gurtbänder am Rucksack nachmessen", "note": "Rucksack füllen, damit der Stoff straff ist.\nDas Band sollte {main.strip_h as length (mm):0} hoch und etwa {main.strip_t as length (mm):1} dick sein.\nDie Schlaufe muss breiter sein als die Gegenplatte ({plate.plate_w as length (mm):0}).\nWeicht etwas ab, erst das Maß im Modell ändern.", "do": {"tool": "calipers", "on": "all", "scrap": ["120 mm", "25 mm", "1.5 mm", "#8f8560"]}}],
+ "flexible": ["pack"],
+ "steps": [
+  {"title": "Zwei Gurtbänder aussuchen", "note": "Vorn in der mittleren Reihe das oberste und das vierte Band nehmen.\nÜber und unter jedem Band muss die Lücke frei sein.\nDer Reißverschluss der Fronttasche ist danach verdeckt.", "moves": [{"on": "pack"}], "do": {"tool": "hand", "on": "pack", "does": "nothing"}},
+  {"title": "M4-Muttern in die Gegenplatten legen", "note": "Je zwei Muttern in die Sechskanttaschen drücken.\nMit einem Streifen Klebeband sichern, Löcher frei lassen.", "moves": [
+    {"add": "small_nut_low_a", "on": "plate_low", "from": "+y", "with": "hand", "by": "press"}, {"add": "small_nut_low_b", "on": "plate_low", "from": "+y", "with": "hand", "by": "press"},
+    {"add": "small_nut_high_a", "on": "plate_high", "from": "+y", "with": "hand", "by": "press"}, {"add": "small_nut_high_b", "on": "plate_high", "from": "+y", "with": "hand", "by": "press"}]},
+  {"title": "Halter mit Klemmschraube vorbereiten", "note": "Die M5-Mutter von hinten in ihre Tasche stecken.\nDie M5-Schraube von vorn nur ein paar Umdrehungen eindrehen, damit der Halter offen bleibt.\nNach der Montage kommst du an die Mutter nicht mehr heran.", "moves": [
+    {"add": "nut_low", "on": "holder_low", "from": "+y"}, {"add": "bolt_low", "on": "holder_low", "from": "-y", "by": "screw", "with": "hex_key"},
+    {"add": "nut_high", "on": "holder_high", "from": "+y"}, {"add": "bolt_high", "on": "holder_high", "from": "-y", "by": "screw", "with": "hex_key"}]},
+  {"title": "Gegenplatten hinter die Bänder schieben", "note": "Von oben hinter das Band schieben, Klebeband zum Rucksack.\nDas Band liegt in der flachen Mulde, die dicken Enden stehen darüber und darunter.", "moves": [{"add": ["plate_low", "plate_high"], "on": "pack", "from": "+z"}]},
+  {"title": "Halter vorn anschrauben", "note": "Halter vor das Band setzen, beide Klemmschrauben auf derselben Seite.\nDie M4-Schrauben durch die runden Öffnungen im Klemmband einsetzen.\nAbwechselnd handfest anziehen, bis das Band fest eingeklemmt ist.", "moves": [
+    {"add": ["holder_low", "holder_high"], "on": "pack", "from": "-y"},
+    {"add": ["screw_low_a", "screw_low_b"], "on": "holder_low", "from": "-y", "by": "screw", "with": "hex_key"},
+    {"add": ["screw_high_a", "screw_high_b"], "on": "holder_high", "from": "-y", "by": "screw", "with": "hex_key"}]},
+  {"title": "Rohrende vorbereiten", "note": "Das untere Rohrende gerade schneiden und innen wie außen entgraten.\nAußen die letzten {endcap.pocket as length (mm):0} und die Tasche der Bodenkappe matt schleifen, mit Isopropanol abwischen.\nDie Bodenkappe trocken aufstecken: Sie muss bis zum Anschlag gleiten. Danach wieder abziehen.\nNoch nicht kleben, sonst passt das Rohr nicht mehr durch die Halter.", "moves": [{"on": "tube"}], "do": {"tool": "sandpaper", "on": "tube.tube.sides", "where": "z < 20 mm"}},
+  {"title": "Rohr von oben einschieben", "note": "Kappe zu, Strahler noch draußen lassen.\nDas Rohr mit dem freien Ende voran durch beide Halter schieben.\nDer Bund der Gewindehülse bleibt über dem oberen Halter.\nDas untere Rohrende soll etwa 1 cm über dem Rucksackboden sitzen. So stößt die Bodenkappe beim Abstellen nicht auf.", "moves": [{"add": "tube", "on": "holder_high", "from": "+z"}]},
+  {"title": "Klemmschrauben anziehen", "note": "Beide M5-Schrauben abwechselnd anziehen, bis sich das Rohr von Hand nicht mehr drehen oder schieben lässt.\nNicht mit Gewalt: Der Spalt muss sichtbar offen bleiben, sonst wird das dünne Rohr oval und der Strahler klemmt.", "do": {"tool": "hex_key", "on": "bolt_low + bolt_high"}},
+  {"title": "Bodenkappe unten ankleben", "note": "Handschuhe an, gut lüften, der Strahler bleibt draußen.\nKleber dünn außen aufs Rohr geben, die letzten 3 mm am Ende frei lassen. Keinen Kleber in die Kappe füllen, sonst klebt später der Strahler fest. Ablaufloch und Rillen im Boden frei halten.\nKappe unter leichtem Drehen von unten bis zum Anschlag aufschieben und mit Klebeband sichern.\nAushärten lassen, bis die Zeit auf der Packung um ist.", "moves": [{"add": "endcap", "on": "tube", "from": "-z", "glue": true}]},
+  {"title": "Strahler und Kappe einsetzen", "note": "Der Strahler muss frei bis unten gleiten und sich wieder herausziehen lassen.\nKlemmt er, die M5-Schrauben etwas lösen.\nZum Schluss die Kappe handfest aufschrauben.", "moves": [{"add": "antenna", "on": "tube", "from": "+z"}, {"add": "cap", "on": "tube", "from": "+z", "by": "screw", "with": "hand"}]},
+  {"title": "Sitz prüfen", "note": "Kräftig am Rohr ziehen und rütteln, es darf in den Haltern nicht rutschen.\nAuch an der Bodenkappe ziehen, sie darf sich nicht bewegen.\nNach der ersten Tour alle Schrauben nachziehen."}]}
