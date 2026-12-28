@@ -1,6 +1,6 @@
 # DF Vertical transport tube: screw cap and MOLLE mount
 
-3D-printed parts that turn a 20 mm electrical conduit into a transport tube for the telescopic whip of a Draussenfunker Vertical antenna, and fix that tube to the outside of a backpack with MOLLE webbing.
+3D-printed parts that turn a 20 mm electrical conduit into a transport tube for the telescopic whip of a [Draussenfunker Vertical](https://draussenfunker.de/diy/teleskop-viertelwellen-vertical.html) antenna, and fix that tube to the outside of a backpack with MOLLE webbing.
 
 Plain push-on caps get lost quickly in the field. This one screws on.
 
@@ -15,6 +15,13 @@ Plain push-on caps get lost quickly in the field. This one screws on.
 You can use the closure and the bottom cap without the MOLLE mount.
 
 > **Status:** the first set is printed and mounted, see the photo. It has not been proven in long-term use, and the strength figures are calculated only. Dry-fit everything before you glue, and have someone experienced look over the mount before you rely on it.
+
+## The antenna
+
+The tube carries the whip of the DIY telescopic quarter-wave vertical from Draussenfunker, a portable antenna for the 10 to 20 m bands with a 5.6 m telescopic whip. The antenna itself is not part of this repository. Both pages are in German:
+
+- [Build guide on draussenfunker.de](https://draussenfunker.de/diy/teleskop-viertelwellen-vertical.html): parts, assembly, radials and tuning
+- [Antenna poster](https://mooxle.github.io/draussenfunken-poster/poster/antennen.html): overview of self-built portable antennas, including this one
 
 ## Will it fit?
 
